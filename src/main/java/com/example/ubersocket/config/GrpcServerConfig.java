@@ -1,6 +1,7 @@
-package com.example.ubersocket.client;
+package com.example.ubersocket.config;
 
 
+import com.example.ubersocket.service.RideNotificationServiceImpl;
 import io.grpc.Server;
 import io.grpc.ServerBuilder;
 import jakarta.annotation.PostConstruct;
@@ -47,4 +48,5 @@ public class GrpcServerConfig {
                 server.shutdown();
             }
         }));
+    }
 }

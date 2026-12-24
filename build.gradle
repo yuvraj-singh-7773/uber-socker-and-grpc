@@ -14,6 +14,8 @@ java {
 	}
 }
 
+ext['grpc-java.version'] = '1.60.1'
+
 repositories {
 	mavenCentral()
 }

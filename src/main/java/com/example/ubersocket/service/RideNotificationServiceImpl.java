@@ -1,8 +1,12 @@
 package com.example.ubersocket.service;
 
 import com.example.ubersocket.dtos.RideRequestDTO;
+import io.grpc.stub.StreamObserver;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.example.Uber.RideNotificationRequest;
+import com.example.Uber.RideNotificationResponse;
+import com.example.Uber.RideNotificationServiceGrpc;
 
 @Service
 @RequiredArgsConstructor

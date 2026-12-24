@@ -1,21 +1,21 @@
 package com.example.ubersocket.client;
 
-import com.example.ubersocket.RideAcceptanceRequest;
-import com.example.ubersocket.RideAcceptanceResponse;
+import com.example.Uber.RideAcceptanceRequest;
+import com.example.Uber.RideAcceptanceResponse;
+import com.example.Uber.RideServiceGrpc;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import com.example.ubersocket.RideServiceGrpc;
 
 @Component
-public class GrpcConfig {
-    @Value("${grpc.server.port:9090}")
-    private int grpcServerPort;
+public class GrpcClient {
+    @Value("${grpc.client.port:9090}")
+    private int grpcClientPort;
 
-    @Value("${grpc.server.host:localhost}")
-    private String grpcServerHost;
+    @Value("${grpc.client.host:localhost}")
+    private String grpcClientHost;
 
     private ManagedChannel channel;
     private RideServiceGrpc.RideServiceBlockingStub rideServiceStub;
@@ -23,7 +23,7 @@ public class GrpcConfig {
 
     @PostConstruct
     public void init() {
-        channel = ManagedChannelBuilder.forAddress(grpcServerHost, grpcServerPort)
+        channel = ManagedChannelBuilder.forAddress(grpcClientHost, grpcClientPort)
                 .usePlaintext()
                 .build();
 
