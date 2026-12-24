@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ride-socket-service
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: GRPC_CLIENT_HOST
+        sync: false
+      - key: GRPC_CLIENT_PORT
+        value: "9090"

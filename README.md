@@ -86,3 +86,20 @@ src/main/proto/ Shared gRPC contract
 ```
 
 If startup reports that a port is already in use, check for another instance of either service.
+
+## Deploy on Render
+
+The Dockerfile builds the service with Java 17 and limits the JVM heap to
+`-Xmx350m`. The `render.yaml` Blueprint enables the `render` profile
+and checks `/health`.
+
+Set `GRPC_CLIENT_HOST` and `GRPC_CLIENT_PORT` to the booking API's
+reachable gRPC address. The default gRPC port is 9090. Configure the
+booking API's `GRPC_CLIENT_HOST` and `GRPC_CLIENT_PORT` to reach
+this service on port 9091.
+
+The browser connects to the public HTTPS SockJS endpoint at
+`/ws-uber`. Both services need private network access for gRPC.
+Render free web services cannot receive private network traffic. Use paid
+instances in the same workspace and region for this two-service setup.
+Free web services also spin down after 15 minutes of inactivity.
