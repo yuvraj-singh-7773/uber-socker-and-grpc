@@ -2,16 +2,13 @@ services:
   - type: web
     name: ride-socket-service
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     region: oregon
     healthCheckPath: /health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: render
       - key: GRPC_CLIENT_HOST
-        fromService:
-          name: ride-booking-system
-          type: web
-          property: host
+        sync: false
       - key: GRPC_CLIENT_PORT
         value: "9090"
